@@ -244,7 +244,7 @@ class HelperClassificationTests(unittest.TestCase):
         code, message = helper.classify_exception(make("ProfileError"))
         self.assertEqual(code, "service_failed")
         self.assertEqual(message, "ProfileError")
-        profile_error = type("ProfileError", (Exception,), {})()("rejected: ErrorDomain(14002) already present")
+        profile_error = type("ProfileError", (Exception,), {})("rejected: ErrorDomain(14002) already present")
         self.assertEqual(helper.classify_exception(profile_error)[0], "already_present")
 
     def test_helper_module_has_no_third_party_imports_at_load_time(self):
